@@ -1,0 +1,33 @@
+/* GradeFlow design tokens: single source of truth for colour, radius, shadow, type and motion. */
+:root {
+  --gf-primary:#1769E8; --gf-primary-hover:#1259C7; --gf-deep:#123B70; --gf-light:#EAF4FF; --gf-soft:#F3F8FF; --gf-gold:#F5A90B;
+  --gf-success:#16A36A; --gf-warning:#F2A93B; --gf-error:#E05252;
+  --gf-bg:#F3F8FF; --gf-surface:#FFFFFF; --gf-surface-2:#F6FAFF; --gf-line:#DCE7F4;
+  --gf-text:#172B4D; --gf-text-2:#5A6B82; --gf-on-primary:#FFFFFF; --gf-focus:#1769E8;
+  --gf-success-bg:#E6F6EF; --gf-success-fg:#0E7A50; --gf-warning-bg:#FDF3E0; --gf-warning-fg:#8A5A00;
+  --gf-error-bg:#FCEBEB; --gf-error-fg:#B03030; --gf-info-bg:#EAF4FF; --gf-info-fg:#0F4FB8;
+  --gf-r-sm:8px; --gf-r-md:12px; --gf-r-lg:16px; --gf-r-xl:20px;
+  --gf-shadow-1:0 1px 2px rgba(18,59,112,.06),0 4px 12px rgba(18,59,112,.05);
+  --gf-shadow-2:0 2px 4px rgba(18,59,112,.06),0 12px 28px rgba(18,59,112,.09);
+  --gf-shadow-3:0 8px 16px rgba(18,59,112,.10),0 24px 56px rgba(18,59,112,.16);
+  --gf-font:"Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+  --gf-ease:cubic-bezier(.2,.7,.2,1); --gf-dur:.18s;
+  --gf-side-w:264px; --gf-side-w-collapsed:76px; --gf-top-h:68px; --gf-tab-h:64px;
+  font-size:16px; color-scheme:light;
+  /* legacy aliases so untouched pages keep working on the new palette */
+  --bg:var(--gf-bg); --surface:var(--gf-surface); --text:var(--gf-text); --head:var(--gf-deep);
+  --primary:var(--gf-primary); --on:var(--gf-on-primary); --accent:var(--gf-warning);
+  --ok:var(--gf-success); --bad:var(--gf-error); --line:var(--gf-line); --r:var(--gf-r-lg);
+}
+[data-theme="dark"] {
+  --gf-primary:#3B82F6; --gf-primary-hover:#5B9BFF; --gf-deep:#CFE0FA; --gf-light:#17253D; --gf-soft:#101827; --gf-gold:#F5B83A;
+  --gf-bg:#0D1421; --gf-surface:#151E2E; --gf-surface-2:#1A2539; --gf-line:#26334A;
+  --gf-text:#E8EEF7; --gf-text-2:#9DAEC4; --gf-on-primary:#FFFFFF; --gf-focus:#7FB0FF;
+  --gf-success:#3CCB8F; --gf-warning:#F5B83A; --gf-error:#F07272;
+  --gf-success-bg:#123325; --gf-success-fg:#6FE0B0; --gf-warning-bg:#3A2B0C; --gf-warning-fg:#F7CB72;
+  --gf-error-bg:#3B1A1D; --gf-error-fg:#F5A0A0; --gf-info-bg:#162B4A; --gf-info-fg:#8DBBFF;
+  --gf-shadow-1:0 1px 2px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.25);
+  --gf-shadow-2:0 2px 4px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.35);
+  --gf-shadow-3:0 8px 16px rgba(0,0,0,.5),0 24px 56px rgba(0,0,0,.5);
+  color-scheme:dark;
+}

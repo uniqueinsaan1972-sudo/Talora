@@ -3,3 +3,15 @@ node_modules
 .env
 .env.local
 .turbo
+node_modules
+.next
+.env*
+!.env.example
+*.keystore
+*.jks
+*.apk
+*.aab
+*.idsig
+app/build
+.turbo
+*.tsbuildinfo

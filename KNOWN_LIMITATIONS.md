@@ -59,3 +59,14 @@ The words integration covers the 9 A0 words in Word practice; the large vocabula
 
 ## v0.7.1 (Gemini)
 Free tier limits are set by Google and can change (requests per minute and per day are shared by ALL your users, not per user). Free-tier prompts may be reviewed and used by Google to improve its products, so the assistant must not be used for private data. If the model name gemini-2.5-flash is not available to your key, set GEMINI_MODEL to a name shown in AI Studio. A 403 "project denied access" or 429 error comes from Google (account verification or quota), not from TALORA. Set ASSISTANT_DAILY_LIMIT low (for example 20) so a few users cannot use up the whole free quota.
+
+
+## GradeFlow redesign and LMS (this release)
+- NOT VERIFIED BY A RUN: this release was written in an environment without internet, so `npm install`, `next build`, lint, the type check against real React/Next types, the SQL migration 0009 and the new pages were never executed. Syntax of every file was checked and a stub-based type check found no genuine errors. Run the checks listed in README.md first and fix anything they report.
+- Supabase: migration 0009 must be run by you. Its row-level-security policies have not been tested against a live database.
+- Teacher accounts are self-selected at sign-up (no approval step).
+- Tests are single-attempt, multiple choice only. Questions cannot be edited after creation (delete and recreate). The time limit is enforced in the browser only.
+- No mascot file was supplied, so the logo is used where a mascot appeared. Drop a transparent PNG at apps/web/public/brand/gradeflow-mascot.png and edit components/Mascot.tsx to use it.
+- Lesson story content still names a dragon character (Dagoruna) inside content/*.json and the A1 to C1 seed migrations; it was left untouched to avoid corrupting lesson data.
+- Android wrapper (app/) and twa-manifest still use the old app name and package; signing keystore was removed from this ZIP.
+- Privacy and Terms are drafts until apps/web/lib/legal.ts is filled in and a lawyer has reviewed them.

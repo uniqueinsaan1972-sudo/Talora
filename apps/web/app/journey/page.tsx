@@ -16,5 +16,5 @@ export default function Journey() {
     {journey.levels.map(l => <div className="card stack" key={l.level}><h2>{l.level}: {l.title}</h2>{l.units.map(u => { const id = (u as { id?: string }).id; const i = UNITS.findIndex(x => x.id === id);
       const locked = loggedIn && i > 0 && !done(UNITS[i - 1].id);
       return <div key={u.title} style={{ display: "flex", justifyContent: "space-between", gap: ".5rem", flexWrap: "wrap", alignItems: "center" }}><span>{u.title}</span>
-        {!id ? <span className="tag">Planned</span> : done(id) ? <span className="tag">{tr("Completed ✓", p.ui)}</span> : locked ? <span className="tag">Locked: finish {UNITS[i - 1].level} first</span> : <a href={`/unit/${id}`}><button>{tr("Start", p.ui)}</button></a>}</div>; })}</div>)}</main></>);
+        {!id ? <span className="tag">Planned</span> : done(id) ? <span className="tag">{tr("Completed", p.ui)}</span> : locked ? <span className="tag">Locked: finish {UNITS[i - 1].level} first</span> : <a href={`/unit/${id}`}><button>{tr("Start", p.ui)}</button></a>}</div>; })}</div>)}</main></>);
 }

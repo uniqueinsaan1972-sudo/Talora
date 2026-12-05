@@ -8,7 +8,7 @@ import { usePrefs, TopBar } from "../../lib/prefs";
 import { speak, canSpeak } from "../../lib/audio";
 import { tr } from "../../lib/i18n";
 import QuestionInput from "../../components/QuestionInput";
-import Dagoruna from "../../components/Dagoruna";
+import Mascot from "../../components/Mascot";
 const bank = (bankJson as unknown as { questions: ExamQ[] }).questions; type Mode = keyof typeof EXAM_MODES;
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 export default function Exam() {
@@ -22,7 +22,7 @@ export default function Exam() {
   useEffect(() => { if (!qs) return; const t = setInterval(() => { setEl(e => { const n = e + 1; if (timed && n >= limit) fin.current(); return n; }); }, 1000); return () => clearInterval(t); }, [qs, timed, limit]);
   async function start() { setErr(""); if (!supabase) return setErr(SETUP_MSG); const { data } = await supabase.auth.getSession(); if (!data.session) return setErr("Log in to take a Mega Test and save your report.");
     setQs(pickQuestions(bank, mode === "mega" ? -1 : level, EXAM_MODES[mode])); setI(0); setAns({}); setPk({}); setEl(0); }
-  if (!qs) return (<><TopBar p={p} /><main className="stack"><div className="card hero"><div className="stack"><h1>TALORA {tr("Mega Test", p.ui)}</h1><p>Vocabulary, grammar, sentence formation, translation, spelling, reading and listening. Graded on the server, saved with a full report.</p></div><Dagoruna pose="thinking" size={150} /></div>
+  if (!qs) return (<><TopBar p={p} /><main className="stack"><div className="card hero"><div className="stack"><h1>TALORA {tr("Mega Test", p.ui)}</h1><p>Vocabulary, grammar, sentence formation, translation, spelling, reading and listening. Graded on the server, saved with a full report.</p></div><Mascot size={150} /></div>
     <div className="card stack"><h3>Length</h3><div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{(Object.keys(EXAM_MODES) as Mode[]).map(m => <button key={m} className={mode === m ? "" : "ghost"} onClick={() => setMode(m)}>{{ short: "Short (10)", standard: "Standard (up to 20)", mega: "Comprehensive Mega (48)" }[m]}</button>)}</div>
       {mode !== "mega" && <><h3>Level</h3><select aria-label="Level" value={level} onChange={e => setLevel(Number(e.target.value))}>{LEVEL_NAMES.map((n, k) => <option key={n} value={k}>{n}</option>)}</select><small>Questions come from your chosen level and the levels next to it. The Mega option uses all six levels.</small></>}
       <label><input type="checkbox" checked={timed} onChange={e => setTimed(e.target.checked)} style={{ minHeight: 0 }} /> Timed (45 seconds per question; unanswered questions count as skipped)</label>

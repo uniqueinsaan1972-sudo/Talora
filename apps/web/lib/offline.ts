@@ -19,7 +19,7 @@ export async function flushQueue(sb: SupabaseClient): Promise<number> {
   await set("queue", left); return q.length - left.length;
 }
 const CORE = ["/dashboard", "/journey", "/practice", "/progress", "/profile", "/learn", "/games", "/placement", "/downloads"];
-const POSES = ["happy", "excited", "thinking", "reading", "sad", "sleeping", "surprised", "listening", "running", "celebrating", "school"].map(p => `/dagoruna/${p}.png`);
+const POSES = ["/brand/gradeflow-logo.png"];
 async function send(urls: string[], assets: string[], onProgress?: (d: number, t: number) => void) {
   if (!("serviceWorker" in navigator)) throw new Error("This browser does not support offline downloads.");
   const reg = await navigator.serviceWorker.ready; if (!reg.active) throw new Error("Offline support is not ready yet. Reload the app once and try again.");

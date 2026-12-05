@@ -1,8 +1,8 @@
-// TALORA service worker: caches the app shell and downloaded lessons. Network is always tried first for pages.
-const V = "talora-v2", STATIC = V + "-static", PAGES = V + "-pages";
+// GradeFlow service worker (cache names keep the talora-v2 prefix so lessons already downloaded survive the rebrand): caches the app shell and downloaded lessons. Network is always tried first for pages.
+const V = "talora-v2", STATIC = V + "-static-gf1", PAGES = V + "-pages";
 self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", e => e.waitUntil((async () => { for (const k of await caches.keys()) if (!k.startsWith(V)) await caches.delete(k); await self.clients.claim(); })()));
-const isAsset = u => /^\/(_next\/static|dagoruna|brand|icons)\//.test(u.pathname);
+self.addEventListener("activate", e => e.waitUntil((async () => { for (const k of await caches.keys()) if (!k.startsWith(V) || k === V + "-static") await caches.delete(k); await self.clients.claim(); })()));
+const isAsset = u => /^\/(_next\/static|brand|icons)\//.test(u.pathname);
 self.addEventListener("fetch", e => {
   const r = e.request; if (r.method !== "GET") return; const u = new URL(r.url); if (u.origin !== location.origin) return;
   if (isAsset(u)) { e.respondWith(caches.open(STATIC).then(async c => (await c.match(r)) || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }))); return; }

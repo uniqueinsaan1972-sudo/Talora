@@ -1,5 +1,27 @@
-# TALORA
-Learn English. Enjoy Every Step. One unified project: web app, Android starter, shared logic, Supabase database.
+# GradeFlow
+
+Learn • Practice • Excel. A teacher and student learning platform built on Next.js 14 and Supabase.
+The original English-learning content (journey, units, Mega Test, word practice, games, progress, offline downloads) is preserved and now sits next to the new classroom features.
+
+## What is in this version
+- Teacher and student accounts (chosen at sign-up) with separate dashboards and navigation.
+- Teachers: create, archive and delete classes; share a join code; create multiple-choice tests; publish or unpublish; see results per student and per test.
+- Students: join a class with a code; take published tests once; see the score; leave a class.
+- Answer keys never reach the student's browser before submission. Grading runs in the database (`lms_submit_test`).
+- Redesigned blue and white interface: sidebar and top bar on desktop, bottom tab bar and menu sheet on mobile, dark theme, Ctrl+K search.
+- Privacy Policy and Terms pages (fill in `apps/web/lib/legal.ts` before launch).
+- Removed: the AI assistant and the old dragon artwork.
+
+## Setup
+1. Create a Supabase project. In the SQL Editor run every file in `supabase/migrations` in order, 0001 to 0009 (0009 adds the classroom tables and is required for Classes and Tests).
+2. `cd apps/web && cp .env.example .env.local` and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (anon key only; never the service-role key).
+3. `npm install`, then `npm run dev` (http://localhost:3000). Checks: `npm run lint`, `npx tsc --noEmit`, `npm run build`. Shared logic tests: `cd packages/shared && npm install && npx vitest run`.
+4. Deploy on Vercel with root directory `apps/web` and the same two environment variables.
+
+Existing accounts keep working and become students. Teachers register through "Create account" and choose Teacher.
+
+## Not included yet
+Groups, notes, friends and challenges, messaging, editing a test's questions after creation, retakes, and teacher analytics beyond averages. See KNOWN_LIMITATIONS.md.
 
 ## Structure
 - apps/web: Next.js 14 (App Router) web app: landing + signup/login, dashboard, vocabulary, flashcards, word quiz
@@ -35,6 +57,3 @@ Units are /unit/a1-u1, a2-u1, b1-u1, b2-u1, c1-u1. To change A2-C1 content edit 
 3. Environment Variables: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. Never add the service-role key.
 4. In Supabase -> Authentication -> URL Configuration, add your Vercel URL as Site URL / redirect URL so email verification links work.
 Mega Test content: edit scripts/gen_exam.py, run `python3 scripts/gen_exam.py`. If 0007 is already applied, put changes in a new migration.
-## DAGORUNA assistant: environment variables (server only, set in Vercel)
-ANTHROPIC_API_KEY (required), ANTHROPIC_MODEL (optional, default claude-haiku-5-5), ASSISTANT_DAILY_LIMIT (optional, default 100). Route test with mock servers: scripts/assistant_route_test.mjs.
-Gemini (free): GEMINI_API_KEY (from aistudio.google.com), optional GEMINI_MODEL (default gemini-2.5-flash). If both keys are set Gemini is used unless AI_PROVIDER=anthropic.

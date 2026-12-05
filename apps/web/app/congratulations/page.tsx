@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { UNITS } from "../../lib/units";
 import { supabase } from "../../lib/supabase";
-import Dagoruna, { Confetti } from "../../components/Dagoruna";
+import Mascot from "../../components/Mascot";
 import { sfx } from "../../lib/audio";
 import { usePrefs, TopBar } from "../../lib/prefs";
 export default function Congrats() {
@@ -13,8 +13,8 @@ export default function Congrats() {
   const all = !!st && UNITS.every(u => st.passed.includes(`${u.id}-mega`));
   useEffect(() => { if (all) sfx("win"); }, [all]);
   return (<><TopBar p={p}><a href="/journey"><button className="ghost">Journey</button></a></TopBar><main className="stack">
-    {msg && <div className="msg">{msg}</div>}{st && all && <><Confetti /><div className="card stack" style={{ textAlign: "center", justifyItems: "center" }}><Dagoruna pose="celebrating" size={240} />
-      <h1>Congratulations{st.name ? `, ${st.name}` : ""}!</h1><p>You passed the Mega Test of every available level: A1, A2, B1, B2 and C1. Dagoruna is so proud of you!</p><div className="stat">{st.xp} XP</div>
-      <p>{UNITS.map(u => u.level).join(" ✓ · ")} ✓</p><small>More units for every level are still being built. This screen is not an official certificate.</small><a href="/games"><button>Relax with a game</button></a></div></>}
-    {st && !all && <div className="card stack"><Dagoruna pose="reading" size={160} /><h2>Keep going!</h2>{UNITS.map(u => <p key={u.id}>{u.level}: {st.passed.includes(`${u.id}-mega`) ? "Completed ✓" : "Not finished yet"}</p>)}<a href="/journey"><button>Back to the journey</button></a></div>}</main></>);
+    {msg && <div className="msg">{msg}</div>}{st && all && <>null<div className="card stack" style={{ textAlign: "center", justifyItems: "center" }}><Mascot size={240} />
+      <h1>Congratulations{st.name ? `, ${st.name}` : ""}!</h1><p>You passed the Mega Test of every available level: A1, A2, B1, B2 and C1. Well done, be proud of this.</p><div className="stat">{st.xp} XP</div>
+      <p>{UNITS.map(u => u.level).join(" · ")}</p><small>More units for every level are still being built. This screen is not an official certificate.</small><a href="/games"><button>Relax with a game</button></a></div></>}
+    {st && !all && <div className="card stack"><Mascot size={160} /><h2>Keep going!</h2>{UNITS.map(u => <p key={u.id}>{u.level}: {st.passed.includes(`${u.id}-mega`) ? "Completed" : "Not finished yet"}</p>)}<a href="/journey"><button>Back to the journey</button></a></div>}</main></>);
 }

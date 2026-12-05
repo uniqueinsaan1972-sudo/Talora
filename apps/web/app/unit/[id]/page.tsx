@@ -9,7 +9,8 @@ import { usePrefs, useUi, TopBar, Lang, LANG_NAMES } from "../../../lib/prefs";
 import { tr } from "../../../lib/i18n";
 import { speak, canSpeak, sfx } from "../../../lib/audio";
 import { loadSnapshot, saveSnapshot, enqueueLesson, queuedLessons } from "../../../lib/offline";
-import Dagoruna, { Pose, Confetti } from "../../../components/Dagoruna";
+import { Check, Lock } from "lucide-react";
+import Mascot, { Pose } from "../../../components/Mascot";
 type Result = { correct: number; total: number; percent: number; passed: boolean; xp: number; review: { id: string; answer: string }[] };
 const rtl = (l: Lang) => (l === "urdu" ? "rtl" : "");
 const Say = ({ t }: { t: string; lang?: Lang }) => { const ui = useUi(); return canSpeak() ? <span style={{ display: "inline-flex", gap: 4 }}><button className="ghost" aria-label="Play audio" onClick={() => speak(t)}>{tr("Listen", ui)}</button><button className="ghost" aria-label="Play slowly" onClick={() => speak(t, true)}>{tr("Slow", ui)}</button></span> : null; };
@@ -39,9 +40,9 @@ function Unit({ u }: { u: UnitT }) {
   const lesson = u.lessons.find(l => l.id === view); const test = u.tests.find(t => t.id === view);
   return (<><TopBar p={p}><a href="/journey"><button className="ghost">{tr("Journey", ui)}</button></a></TopBar><main className="stack">
     <h1>{u.level} · {u.title}</h1><div><small>{tr("Lesson explanations", ui)}</small> <select aria-label="Lesson explanations" value={p.lang} onChange={e => p.setLang(e.target.value as Lang)}>{(Object.keys(LANG_NAMES) as Lang[]).map(k => <option key={k} value={k}>{LANG_NAMES[k]}</option>)}</select></div>{msg && <div className="msg">{msg}</div>}
-    {st.complete && <div className="card"><Confetti /><b>Level {u.level} complete! </b>{nxt ? <a href={`/unit/${nxt.id}`}>Start {nxt.level} →</a> : <a href="/congratulations">See your congratulations →</a>}</div>}
-    <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{steps.map(s => <button key={s.id} disabled={locked(s.id)} className={view === s.id ? "" : "ghost"} onClick={() => setView(s.id)}>{s.ok ? "✓ " : locked(s.id) ? "🔒 " : ""}{s.label}</button>)}</div>
-    {gated ? <div className="card stack"><Dagoruna pose="reading" size={140} /><p>Pass the Mega Test of {prev!.level} first to unlock {u.level}.</p><a href={`/unit/${prev!.id}`}><button>Go to {prev!.level}</button></a></div> : !ready ? <p>{tr("Loading…", ui)}</p> : lesson ? <LessonView key={lesson.id} lesson={lesson} lang={p.lang} uid={uid} done={done.includes(lesson.id)} onDone={async () => { await load(); const i = LIDS.indexOf(lesson.id); setView(i + 1 < LIDS.length ? LIDS[i + 1] : u.tests[0].id); }} />
+    {st.complete && <div className="card">null<b>Level {u.level} complete! </b>{nxt ? <a href={`/unit/${nxt.id}`}>Start {nxt.level} →</a> : <a href="/congratulations">See your congratulations →</a>}</div>}
+    <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{steps.map(s => <button key={s.id} disabled={locked(s.id)} className={view === s.id ? "" : "ghost"} onClick={() => setView(s.id)}>{s.ok ? <Check size={14} aria-hidden /> : locked(s.id) ? <Lock size={14} aria-hidden /> : null}{s.label}</button>)}</div>
+    {gated ? <div className="card stack"><Mascot size={140} /><p>Pass the Mega Test of {prev!.level} first to unlock {u.level}.</p><a href={`/unit/${prev!.id}`}><button>Go to {prev!.level}</button></a></div> : !ready ? <p>{tr("Loading…", ui)}</p> : lesson ? <LessonView key={lesson.id} lesson={lesson} lang={p.lang} uid={uid} done={done.includes(lesson.id)} onDone={async () => { await load(); const i = LIDS.indexOf(lesson.id); setView(i + 1 < LIDS.length ? LIDS[i + 1] : u.tests[0].id); }} />
       : test ? <TestView key={test.id} test={test as Test} uid={uid} lang={p.lang} locked={locked(test.id)} onResult={load} /> : null}
   </main></>);
 }
@@ -53,7 +54,7 @@ function LessonView({ lesson: l, lang, uid, done, onDone }: { lesson: Lesson; la
     if (!navigator.onLine) { await enqueueLesson(l.id); return onDone(); }
     const { error } = await supabase.rpc("complete_lesson", { p_lesson: l.id }); if (error) { if (/fetch|network/i.test(error.message)) { await enqueueLesson(l.id); return onDone(); } return setErr(error.message); } onDone(); }
   return (<div className="stack"><div className="card hero"><div className="stack"><h2>{l.title}</h2><div style={{ fontSize: "1.6rem", fontWeight: 800 }}>{l.sentence} <Say t={l.sentence} lang={lang} /></div>
-    <div className={rtl(lang)} style={{ fontSize: "1.3rem" }}>{l.tr[lang]}</div></div><Dagoruna pose={l.pose as Pose} size={200} /></div>
+    <div className={rtl(lang)} style={{ fontSize: "1.3rem" }}>{l.tr[lang]}</div></div><Mascot size={200} /></div>
     <div className="card stack"><h3>{tr("Break it down", ui)}</h3><div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>{l.parts.map(x => <span key={x.w} className="card" style={{ padding: ".6rem 1rem" }}><b>{x.w}</b><br /><span className={rtl(lang)}>{x.r[lang]}</span></span>)}</div>
       <h3>{tr("Why?", ui)}</h3><p className={rtl(lang)}>{l.why[lang]}</p></div>
     <div className="card stack"><h3>{tr("More examples", ui)}</h3>{l.examples.map(e => <div key={e.en}><b>{e.en}</b> <Say t={e.en} lang={lang} /><div className={rtl(lang)}>{e.tr[lang]}</div></div>)}</div>
@@ -65,9 +66,9 @@ function LessonView({ lesson: l, lang, uid, done, onDone }: { lesson: Lesson; la
 function TestView({ test, uid, lang, locked, onResult }: { test: Test; uid: string | null; lang: Lang; locked: boolean; onResult: () => void }) {
   const ui = useUi();
   const qs: Q[] = test.questions; const [i, setI] = useState(0); const [ans, setAns] = useState<Record<string, string>>({}); const [picked, setPicked] = useState<string[]>([]); const [res, setRes] = useState<Result | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
-  if (locked) return <div className="card"><Dagoruna pose="reading" size={140} /><p>Finish the lessons{test.kind === "mega" ? " and pass Test 1, 2 and 3" : ""} to open this test. Each level also needs the previous level's Mega Test.</p></div>;
-  if (res) { const topics = weakTopics(res.review.map(r => r.id), Object.fromEntries(qs.map(q => [q.id, q.topic ?? ""]))); return (<div className="card stack">{res.passed && <Confetti />}
-    <Dagoruna pose={res.passed ? "celebrating" : "sad"} size={170} /><h2>{res.percent}% ({res.correct} of {res.total})</h2><p>{res.passed ? `Passed! ${res.xp ? `+${res.xp} XP.` : "XP was already earned for this test."}` : tr("Not yet. You need 80%. Every try teaches you something, and Dagoruna believes in you!", ui)}</p>
+  if (locked) return <div className="card"><Mascot size={140} /><p>Finish the lessons{test.kind === "mega" ? " and pass Test 1, 2 and 3" : ""} to open this test. Each level also needs the previous level&apos;s Mega Test.</p></div>;
+  if (res) { const topics = weakTopics(res.review.map(r => r.id), Object.fromEntries(qs.map(q => [q.id, q.topic ?? ""]))); return (<div className="card stack">{res.passed && null}
+    <Mascot size={170} /><h2>{res.percent}% ({res.correct} of {res.total})</h2><p>{res.passed ? `Passed! ${res.xp ? `+${res.xp} XP.` : "XP was already earned for this test."}` : tr("Not yet. You need 80%. Every try teaches you something, so keep going.", ui)}</p>
     {res.review.length > 0 && <div className="stack"><h3>{tr("Review", ui)}</h3>{res.review.map(r => { const q = qs.find(x => x.id === r.id)!; return <div key={r.id} className="msg"><b>{q.ptr?.[lang] ?? q.prompt}</b><br />{tr("Correct answer", ui)}: {r.answer}</div>; })}
       {topics.length > 0 && <p>{tr("Revise", ui)}: {topics.join(", ")}</p>}</div>}<button onClick={() => { setRes(null); setI(0); setAns({}); setPicked([]); }}>{tr(res.passed ? "Practise again" : "Try again", ui)}</button></div>); }
   const q = qs[i]; const set = (v: string) => setAns({ ...ans, [q.id]: v });

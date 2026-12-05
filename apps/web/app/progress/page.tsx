@@ -1,3 +1,4 @@
+import { Trophy } from "lucide-react";
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -18,5 +19,5 @@ export default function ProgressPage() {
         return <div className="card stack" key={u.id}><b>{u.level}: {u.title}</b><progress value={t + l} max={tot} aria-label={`${u.level} progress`} /><small>{l}/{u.lessons.length} {tr("Lessons", p.ui)} · {t}/{u.tests.length} {tr("Tests passed", p.ui)}</small></div>; })}
       <div className="card stack"><h3>XP, last 30 days</h3>{s.days.length ? <div className="bars" aria-label="XP last 30 days">{s.days.map(d => <div key={d.day} title={`${d.day}: ${d.xp} XP`} style={{ height: `${(d.xp / Math.max(10, ...s.days.map(z => z.xp))) * 100}%` }} />)}</div> : <p>No activity yet.</p>}</div>
       <div className="card stack"><h3>{tr("Test history", p.ui)} (Mega Test)</h3>{s.exams.length === 0 && <p>No Mega Test taken yet.</p>}{s.exams.map(e => <a key={e.id} href={`/exam/report/${e.id}`}>{new Date(e.created_at).toLocaleDateString()} · {e.mode} · <b>{e.percent}%</b></a>)}<a href="/exam"><button>{tr("Mega Test", p.ui)}</button></a></div>
-      <a href="/congratulations"><button className="ghost">🎉</button></a></>}</main></>);
+      <a href="/congratulations"><button className="ghost" aria-label="Celebration page"><Trophy size={18} aria-hidden /></button></a></>}</main></>);
 }

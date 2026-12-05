@@ -1,4 +1,7 @@
 # Changelog
+## 0.8.0 GradeFlow redesign and classroom features
+Added: teacher and student accounts, classes, join codes, tests, server-side grading, results, new shell and design system, legal pages, new logo and icons. Removed: AI assistant, dragon artwork. Migration 0009 added.
+
 ## 0.7.1 (free Gemini option for DAGORUNA)
 Added: the assistant can use Google Gemini (free tier from Google AI Studio) instead of Anthropic. Set GEMINI_API_KEY (optional GEMINI_MODEL, default gemini-2.5-flash). Provider choice: Gemini if GEMINI_API_KEY exists, otherwise Anthropic if ANTHROPIC_API_KEY exists, or force with AI_PROVIDER=gemini|anthropic. Provider errors are logged on the server (status and first 300 characters, never the key) to help debugging in Vercel logs. Privacy note added to the assistant settings.
 Verified (run): `tsc --noEmit`, `next build`, and the route test (16 checks for Gemini, 15 for Anthropic) against mock servers: auth, validation, key sent only server-side in the right header, request shape (Gemini systemInstruction and user/model roles), language hints, daily quota, not configured.
